@@ -1,0 +1,343 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #ead9c0;
+    color: #443528;
+}
+
+.page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #806650;
+    text-align: center;
+}
+
+
+/* کارت پستال */
+
+.postcard {
+    position: absolute;
+
+    left: 50%;
+    bottom: 100px;
+
+    width: 82vw;
+    max-width: 420px;
+
+    min-height: 500px;
+
+    padding: 16px;
+
+    background: #fffdf8;
+
+    border-radius: 18px;
+
+    border: 1px solid #d1bfa4;
+
+    box-shadow:
+        0 20px 50px rgba(60, 40, 20, 0.25);
+
+    transform:
+        translateX(-50%)
+        translateY(110%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        transform 1s cubic-bezier(
+            0.2,
+            0.8,
+            0.2,
+            1
+        ),
+        opacity 0.6s ease;
+
+    z-index: 5;
+}
+
+
+/* عکس مار */
+
+.snake-image-container {
+    width: 100%;
+    height: 235px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    margin-bottom: 18px;
+}
+
+.snake-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* متن */
+
+.postcard-text {
+    text-align: center;
+}
+
+.postcard-text h2 {
+    font-family: Georgia, serif;
+
+    font-size: 29px;
+
+    margin-bottom: 14px;
+}
+
+.postcard-text p {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin: 5px 0;
+}
+
+
+/* دکمه برگشت */
+
+.back-button {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    border: none;
+
+    background: #ead9c0;
+
+    color: #604b36;
+
+    padding: 7px 12px;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    z-index: 20;
+}
+
+.back-button:active {
+    transform: scale(0.94);
+}
+
+
+/* محدوده Swipe */
+
+.swipe-area {
+    position: absolute;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    width: 82vw;
+    max-width: 350px;
+
+    height: 80px;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        0.88
+    );
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            0,
+            0,
+            0,
+            0.12
+        );
+
+    z-index: 20;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    user-select: none;
+
+    cursor: grab;
+
+    touch-action: none;
+}
+
+.swipe-area:active {
+    cursor: grabbing;
+}
+
+
+/* فلش */
+
+.arrow {
+    font-size: 30px;
+
+    line-height: 25px;
+
+    animation:
+        moveArrow 1s infinite;
+}
+
+.swipe-area strong {
+    font-size: 14px;
+
+    margin-top: 3px;
+}
+
+.swipe-area span {
+    font-size: 10px;
+
+    color: #806650;
+
+    margin-top: 3px;
+
+    text-align: center;
+}
+
+
+/* انیمیشن */
+
+@keyframes moveArrow {
+
+    0% {
+        transform: translateY(5px);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+
+    100% {
+        transform: translateY(5px);
+    }
+}
+
+
+/* کارت باز شود */
+
+.page.open .postcard {
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* Swipe بعد از باز شدن مخفی شود */
+
+.page.open .swipe-area {
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* موبایل */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .postcard {
+
+        width: 84vw;
+
+        min-height: 490px;
+
+        bottom: 90px;
+
+        padding: 14px;
+    }
+
+    .snake-image-container {
+
+        height: 220px;
+    }
+
+    .postcard-text h2 {
+
+        font-size: 26px;
+    }
+
+    .postcard-text p {
+
+        font-size: 13px;
+    }
+
+    .swipe-area {
+
+        width: 84vw;
+
+        max-width: 350px;
+
+        height: 100px;
+
+        bottom: 18px;
+    }
+
+    .arrow {
+
+        font-size: 36px;
+    }
+
+    .swipe-area strong {
+
+        font-size: 16
