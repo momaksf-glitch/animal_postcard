@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mr. Snake</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <main class="page" id="page">
+
+        <h1>🐍 A Special Animal Postcard</h1>
+
+        <p class="subtitle">
+            Meet Mr. Snake!
+        </p>
+
+        <div
+            class="postcard"
+            id="postcard"
+        >
+
+            <button
+                class="back-button"
+                id="backButton"
+                type="button"
+            >
+                ↩ Back
+            </button>
+
+            <div class="snake-image-container">
+
+                <img
+                    src="{{ url_for('static', filename='images/snake.jpg') }}"
+                    alt="A snake"
+                    class="snake-image"
+                >
+
+            </div>
+
+            <div class="postcard-text">
+
+                <h2>snake</h2>
+
+                <p>I am Mr. Snake.</p>
+
+                <p>
+                    I have a slender and long body.
+                </p>
+
+                <p>
+                    And there are different colors of me.
+                </p>
+
+                <p>Goodbye</p>
+
+            </div>
+
+        </div>
+
+        <div
+            class="swipe-area"
+            id="swipeArea"
+        >
+
+            <div class="arrow">
+                ↑
+            </div>
+
+            <strong>
+                Swipe Up
+            </strong>
+
+            <span>
+                Drag upward to see the postcard
+            </span>
+
+        </div>
+
+    </main>
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
